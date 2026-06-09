@@ -11,8 +11,10 @@ import '../bloc/selected_surah/selected_surah_bloc.dart';
 import '../cubit/quran_cubit.dart' as qc;
 import '../cubit/quran_reading_cubit.dart';
 import '../widget/juz_content.dart';
+import '../widget/juz_mushaf_content.dart';
 import '../widget/quran_audio_mini_player.dart';
 import '../widget/surah_content.dart';
+import '../widget/surah_mushaf_content.dart';
 import 'option_screen.dart';
 import '../../../core/util/bloc/quran_audio/quran_audio_bloc.dart';
 
@@ -88,34 +90,65 @@ class SelectedQuranScreen extends StatelessWidget {
       ),
       body: BlocBuilder<QuranThemeBloc, QuranThemeState>(
         builder: (context, themeState) {
+          final isMushafView = themeState.quranType == 'Mushaf View';
           final isQcfHorizontal = themeState.quranType == 'QCF' &&
               themeState.qcfScrollDirection == 'Horizontal';
 
           final axis = isQcfHorizontal ? Axis.horizontal : Axis.vertical;
 
-          final content = surah
-              ? SurahContent(
-                  scrollDirection: axis,
-                  initialAyatId: initialAyatId,
-                  onLastAyatChanged: (ayatId) {
-                    final surahId = BlocProvider.of<SelectedSurahBloc>(context)
-                        .state
-                        .surah
-                        .id;
-                    BlocProvider.of<QuranReadingCubit>(context)
-                        .saveSurahReading(surahId: surahId, ayatId: ayatId);
-                  },
-                )
-              : JuzContent(
-                  scrollDirection: axis,
-                  initialAyatId: initialAyatId,
-                  onLastAyatChanged: (ayatId) {
-                    final juzId =
-                        BlocProvider.of<SelectedJuzBloc>(context).state.juz.id;
-                    BlocProvider.of<QuranReadingCubit>(context)
-                        .saveJuzReading(juzId: juzId, ayatId: ayatId);
-                  },
-                );
+          final content = isMushafView
+              ? (surah
+                  ? SurahMushafContent(
+                      initialAyatId: initialAyatId,
+                      onLastAyatChanged: (ayatId) {
+                        final surahId =
+                            BlocProvider.of<SelectedSurahBloc>(context)
+                                .state
+                                .surah
+                                .id;
+                        BlocProvider.of<QuranReadingCubit>(context)
+                            .saveSurahReading(
+                                surahId: surahId, ayatId: ayatId);
+                      },
+                    )
+                  : JuzMushafContent(
+                      initialAyatId: initialAyatId,
+                      onLastAyatChanged: (ayatId) {
+                        final juzId = BlocProvider.of<SelectedJuzBloc>(context)
+                            .state
+                            .juz
+                            .id;
+                        BlocProvider.of<QuranReadingCubit>(context)
+                            .saveJuzReading(juzId: juzId, ayatId: ayatId);
+                      },
+                    ))
+              : (surah
+                  ? SurahContent(
+                      scrollDirection: axis,
+                      initialAyatId: initialAyatId,
+                      onLastAyatChanged: (ayatId) {
+                        final surahId =
+                            BlocProvider.of<SelectedSurahBloc>(context)
+                                .state
+                                .surah
+                                .id;
+                        BlocProvider.of<QuranReadingCubit>(context)
+                            .saveSurahReading(
+                                surahId: surahId, ayatId: ayatId);
+                      },
+                    )
+                  : JuzContent(
+                      scrollDirection: axis,
+                      initialAyatId: initialAyatId,
+                      onLastAyatChanged: (ayatId) {
+                        final juzId = BlocProvider.of<SelectedJuzBloc>(context)
+                            .state
+                            .juz
+                            .id;
+                        BlocProvider.of<QuranReadingCubit>(context)
+                            .saveJuzReading(juzId: juzId, ayatId: ayatId);
+                      },
+                    ));
 
           if (!surah || surahId == null) {
             return content;

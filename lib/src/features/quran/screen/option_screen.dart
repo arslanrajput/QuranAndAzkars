@@ -9,7 +9,7 @@ import '../../utils/bottom_sheet_select.dart';
 import '../audio/quran_audio_catalog.dart';
 import '../bloc/quran_theme/quran_theme_bloc.dart';
 
-const List<String> _quranTypes = ['Normal', 'QCF'];
+const List<String> _quranTypes = ['Normal', 'QCF', 'Mushaf View'];
 const List<String> _translationModes = [
   'Urdu',
   'English (Saheeh)',
@@ -43,16 +43,20 @@ class OptionScreen extends StatelessWidget {
   const OptionScreen();
 
   List<Widget> _buildSettingsItems(QuranThemeState state) {
+    final isMushafView = state.quranType == 'Mushaf View';
+    final isQcf = state.quranType == 'QCF';
+    final isNormal = state.quranType == 'Normal';
+
     final items = <Widget>[
       const QuranTypeOption(),
-      if (state.quranType == 'QCF') const QcfScrollDirectionOption(),
-      const ShowTranslationOption(),
-      const TranslationMode(),
+      if (isQcf) const QcfScrollDirectionOption(),
+      if (!isMushafView) const ShowTranslationOption(),
+      if (!isMushafView) const TranslationMode(),
       const AudioEditionOption(),
-      if (state.quranType != 'QCF') const QuranFontSize(),
-      if (state.quranType != 'QCF') const QuranFontFamily(),
-      const TranslationFontSize(),
-      const TranslationFontFamily(),
+      if (isNormal) const QuranFontSize(),
+      if (isNormal) const QuranFontFamily(),
+      if (!isMushafView) const TranslationFontSize(),
+      if (!isMushafView) const TranslationFontFamily(),
     ];
 
     final separated = <Widget>[];
@@ -269,7 +273,7 @@ class QuranFontSize extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<QuranThemeBloc, QuranThemeState>(
       builder: (context, state) {
-        if (state.quranType == 'QCF') {
+        if (state.quranType != 'Normal') {
           return const SizedBox.shrink();
         }
 
@@ -341,7 +345,7 @@ class QuranFontFamily extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<QuranThemeBloc, QuranThemeState>(
       builder: (context, state) {
-        if (state.quranType == 'QCF') {
+        if (state.quranType != 'Normal') {
           return const SizedBox.shrink();
         }
 

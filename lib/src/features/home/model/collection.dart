@@ -48,10 +48,5 @@ List<Collection> collections(BuildContext context) {
       (context) => l10n.qibla,
       RouteGenerator.qibla,
     ),
-    Collection(
-      'assets/images/collection_icon/svg/qaabah.svg',
-      (context) => 'Live TV',
-      RouteGenerator.liveTv,
-    ),
   ];
 }

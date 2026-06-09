@@ -60,7 +60,9 @@ class QuranThemeBloc extends HydratedBloc<QuranThemeEvent, QuranThemeState> {
           showTranslation: state.showTranslation,
           translationMode: state.translationMode,
           quranFontSize: state.quranFontSize,
-          quranFontFamily: event.type == 'QCF' ? 'qcf' : 'Uthman',
+          quranFontFamily: event.type == 'QCF' || event.type == 'Mushaf View'
+              ? 'qcf'
+              : 'Uthman',
           translationFontSize: state.translationFontSize,
           translationFontFamily: state.translationFontFamily,
           qcfScrollDirection: state.qcfScrollDirection,

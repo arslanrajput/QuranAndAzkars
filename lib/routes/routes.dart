@@ -5,7 +5,6 @@ import '../src/features/allah_name/screen/allah_name_screen.dart';
 import '../src/features/bottom_tab/screen/tab_screen.dart';
 import '../src/features/dua/screen/dua_screen.dart';
 import '../src/features/error/screen/database_error_screen.dart';
-import '../src/features/live_tv/screen/live_tv_screen.dart';
 import '../src/features/azkar/screen/azkar_screen.dart';
 import '../src/features/permission/screen/location_permission_screen.dart';
 import '../src/features/permission/screen/notification_permission_screen.dart';
@@ -31,7 +30,6 @@ class RouteGenerator {
   static const String dua = '/dua';
   static const String quran = '/quran';
   static const String quranSettings = '/quran_settings';
-  static const String liveTv = '/live_tv';
   static const String azkar = '/azkar';
   static const String locationPermission = '/location_permission';
   static const String notificationPermission = '/notification_permission';
@@ -64,8 +62,6 @@ class RouteGenerator {
         return MaterialPageRoute(builder: (_) => const QuranScreen());
       case quranSettings:
         return MaterialPageRoute(builder: (_) => const OptionScreen());
-      case liveTv:
-        return MaterialPageRoute(builder: (_) => const LiveTvScreen());
       case azkar:
         return MaterialPageRoute(builder: (_) => const AzkarScreen());
       case locationPermission:
